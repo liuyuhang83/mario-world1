@@ -74,6 +74,7 @@
   const GRAV_ENTITY = 1800;
   const MAX_FALL_ENTITY = 520;
   const GOOMBA_SPEED = 55;
+  const SPINY_SPEED = 46;
   const KOOPA_SPEED = 48;
   const SHELL_SPEED = 254;
   const ITEM_SPEED = 78;
@@ -226,6 +227,111 @@
       qLight: '#ffd27a',
       qDark: '#6b3510',
     },
+    desert: {
+      cloud: '#fff8e8',
+      cloudShade: '#f4d3a0',
+      groundBase: '#d6a34c',
+      groundMid: '#e6b964',
+      groundLight: '#ffe4a8',
+      groundShade: '#b07c32',
+      groundDark: '#6d4a1c',
+      brickBase: '#d6753f',
+      brickMid: '#e7945a',
+      brickLight: '#ffc58b',
+      brickDark: '#7d3d1c',
+      hardDark: '#7a5a2a',
+      hardBase: '#dcb574',
+      hardLight: '#ffedbd',
+      usedDark: '#5f3c18',
+      usedBase: '#9a6a2d',
+      usedLight: '#c9974a',
+      pipeDark: '#155a4b',
+      pipeBase: '#2b8f7a',
+      pipeMid: '#3bb39a',
+      pipeLight: '#86e5c9',
+      pipeHighlight: '#d8fff3',
+    },
+    ruins: {
+      groundBase: '#8a6a42',
+      groundMid: '#a07c4f',
+      groundLight: '#d9b67a',
+      groundShade: '#6b4f2f',
+      groundDark: '#3b2a17',
+      brickBase: '#9a6a3e',
+      brickMid: '#b68552',
+      brickLight: '#e5b877',
+      brickDark: '#54341c',
+      hardDark: '#5e4a30',
+      hardBase: '#b08f64',
+      hardLight: '#e8cc98',
+      usedDark: '#4a3520',
+      usedBase: '#7b5b36',
+      usedLight: '#a98554',
+      pipeDark: '#3c2a14',
+      pipeBase: '#8f6628',
+      pipeMid: '#b88a3e',
+      pipeLight: '#ebc36f',
+      pipeHighlight: '#fff2c6',
+      qBase: '#e8a222',
+      qLight: '#ffe08a',
+      qMid: '#f3b83a',
+      qDark: '#7e4512',
+    },
+    dusk: {
+      cloud: '#ffe4c4',
+      cloudShade: '#e3a18a',
+      brickBase: '#b85f5e',
+      brickMid: '#cf7869',
+      brickLight: '#ffbaa0',
+      brickDark: '#65303a',
+      hardDark: '#754860',
+      hardBase: '#e7a884',
+      hardLight: '#ffe8c8',
+      usedDark: '#452a3e',
+      usedBase: '#6e4863',
+      usedLight: '#a0758f',
+      qDark: '#7d4718',
+      qMid: '#f3bf4c',
+      qLight: '#ffe39a',
+      qBase: '#e7a32a',
+      qInk: '#fff8e7',
+      flagPoleDark: '#3e2446',
+      flagPole: '#7d4d7c',
+      flagPoleLight: '#d7a7d0',
+      flagBorder: '#3e2446',
+      flagCloth: '#fff1e2',
+      flagAccent: '#e4594f',
+      flagShadow: '#d7b6b0',
+      castleBase: '#6a4066',
+      castleLight: '#a876a0',
+      castleDark: '#3e243c',
+      castleMortar: '#4b2d48',
+      door: '#1a1020',
+      doorEdge: '#d7a7d0',
+      window: '#1a1020',
+      windowGlow: '#ffd27a',
+    },
+    fortress: {
+      groundBase: '#3d3a55',
+      groundMid: '#4a4666',
+      groundLight: '#7d799b',
+      groundShade: '#29263a',
+      groundDark: '#141222',
+      brickBase: '#5a445e',
+      brickMid: '#6d536f',
+      brickLight: '#a084a3',
+      brickDark: '#2b1e31',
+      hardDark: '#231c2c',
+      hardBase: '#4c405a',
+      hardLight: '#8b7d9e',
+      usedDark: '#211b2a',
+      usedBase: '#403651',
+      usedLight: '#6d5e82',
+      qBase: '#d79520',
+      qMid: '#e9ab32',
+      qLight: '#ffd780',
+      qDark: '#673710',
+    },
   };
 
   function applyTheme(themeName) {
@@ -334,6 +440,32 @@
     'SSSSSSSSSSSSSSSS',
     '.HHHH......HHHH.',
     '................',
+  ];
+
+  const P_SPINY = {
+    W: '#fff4d6',
+    R: '#d94b3a',
+    O: '#f0a12a',
+    K: '#1b0e0a',
+  };
+
+  const SPINY_MAP = [
+    '................',
+    '...W........W...',
+    '..WWW..WW..WWW..',
+    '...WRRRRRRRRW...',
+    '..WWRRRRRRRRWW..',
+    '.WWRRRRRRRRRRWW.',
+    '.WRRRRRRRRRRRRW.',
+    'WWRRWWKKWWKKRRWW',
+    'WRRRWWKKWWKKRRRW',
+    '.WRRRRRRRRRRRRW.',
+    '.WWRRRRRRRRRRWW.',
+    '..WWRRRRRRRRWW..',
+    '...WWRRRRRRWW...',
+    '....WWWWWWWW....',
+    '...OO......OO...',
+    '..OOOO....OOOO..',
   ];
 
   const P_KOOPA = {
@@ -738,6 +870,7 @@
   const LEVELS = [
     {
       label: '1-1',
+      world: 1,
       theme: 'overworld',
       music: 'overworld',
       time: 400,
@@ -762,6 +895,7 @@
     },
     {
       label: '1-2',
+      world: 1,
       theme: 'underground',
       music: 'underground',
       time: 400,
@@ -833,6 +967,7 @@
     },
     {
       label: '1-3',
+      world: 1,
       theme: 'sky',
       music: 'sky',
       time: 400,
@@ -882,6 +1017,7 @@
     },
     {
       label: '1-4',
+      world: 1,
       theme: 'castle',
       music: 'castle',
       time: 400,
@@ -940,7 +1076,294 @@
       },
       axe: { col: 161 },
     },
+    {
+      label: '2-1',
+      world: 2,
+      theme: 'desert',
+      music: 'desert',
+      time: 400,
+      cols: 220,
+      startCol: 2,
+      goalType: 'flag',
+      flagCol: 198,
+      castleCol: 203,
+      floors: [
+        { from: 0, to: 36, type: 'ground' },
+        { from: 39, to: 70, type: 'ground' },
+        { from: 74, to: 111, type: 'ground' },
+        { from: 115, to: 149, type: 'ground' },
+        { from: 152, to: 182, type: 'ground' },
+        { from: 185, to: 219, type: 'ground' },
+      ],
+      platforms: [],
+      pipes: [
+        { col: 24, height: 2, plant: false },
+        { col: 54, height: 3, plant: true },
+        { col: 66, height: 2, plant: false },
+        { col: 86, height: 2, plant: false },
+        { col: 98, height: 3, plant: true },
+        { col: 124, height: 2, plant: true },
+        { col: 138, height: 3, plant: false },
+        { col: 162, height: 2, plant: true },
+        { col: 174, height: 3, plant: false },
+      ],
+      blocks: [
+        QB(7, 9), BB(10, 9), QB(11, 9, 'power'), BB(12, 9),
+        BB(18, 9), QB(19, 9), BB(20, 9),
+        QB(30, 9), QB(32, 9),
+        BB(41, 9), QB(42, 9), BB(43, 9),
+        QB(48, 9), QB(50, 9, 'power'),
+        BB(59, 9), BB(60, 9, 'star'), QB(61, 9), BB(62, 9),
+        QB(77, 9), QB(79, 9, 'power'),
+        BB(82, 9), QB(83, 9), BB(84, 9),
+        BB(90, 9), BB(91, 9), QB(92, 9, 'power'), BB(93, 9), BB(94, 9),
+        BB(102, 9), QB(103, 9), BB(104, 9, 'star'), QB(105, 9), BB(106, 9),
+        BB(118, 9), QB(119, 9), BB(120, 9), QB(121, 9, 'power'),
+        BB(130, 9), QB(131, 9), BB(132, 9),
+        BB(142, 9), BB(143, 9, 'multi'), BB(144, 9), QB(145, 9),
+        BB(155, 9), BB(156, 9), QB(157, 9, 'power'), BB(158, 9),
+        QB(168, 9), BB(169, 9),
+        BB(178, 9), QB(179, 9), BB(180, 9),
+        BB(186, 9), QB(187, 9, 'power'), BB(188, 9),
+      ],
+      hiddenBlocks: [HB(103, 4, '1up')],
+      stairs: [{ col: 190, heights: [1, 2, 3, 4, 3, 2, 1] }],
+      enemies: [
+        { type: 'goomba', col: 16 },
+        { type: 'spiny', col: 29 },
+        { type: 'goomba', col: 33 },
+        { type: 'goomba', col: 40.5 },
+        { type: 'spiny', col: 50 },
+        { type: 'goomba', col: 57 },
+        { type: 'koopa', col: 64 },
+        { type: 'goomba', col: 69 },
+        { type: 'goomba', col: 76 },
+        { type: 'spiny', col: 84 },
+        { type: 'goomba', col: 91 },
+        { type: 'koopa', col: 96 },
+        { type: 'spiny', col: 108 },
+        { type: 'goomba', col: 116.5 },
+        { type: 'koopa', col: 127 },
+        { type: 'spiny', col: 133 },
+        { type: 'goomba', col: 143 },
+        { type: 'koopa', col: 148 },
+        { type: 'goomba', col: 154 },
+        { type: 'spiny', col: 166 },
+        { type: 'goomba', col: 171 },
+        { type: 'koopa', col: 177 },
+        { type: 'goomba', col: 186.5 },
+      ],
+      firebars: [],
+    },
+    {
+      label: '2-2',
+      world: 2,
+      theme: 'ruins',
+      music: 'ruins',
+      time: 400,
+      cols: 210,
+      startCol: 2,
+      goalType: 'pipe',
+      exitPipe: { col: 200, height: 3 },
+      floors: [
+        { from: 0, to: 34, type: 'ground' },
+        { from: 37, to: 72, type: 'ground' },
+        { from: 75, to: 112, type: 'ground' },
+        { from: 115, to: 150, type: 'ground' },
+        { from: 153, to: 160, type: 'ground' },
+        { from: 175, to: 209, type: 'ground' },
+      ],
+      platforms: [],
+      movers: [
+        { col: 161, row: 12, width: 4, range: 10, speed: 0.85, phase: 0, look: 'stone' },
+      ],
+      pipes: [
+        { col: 20, height: 2, plant: false },
+        { col: 44, height: 3, plant: true },
+        { col: 58, height: 4, plant: true },
+        { col: 86, height: 2, plant: false },
+        { col: 96, height: 3, plant: true },
+        { col: 122, height: 2, plant: false },
+        { col: 136, height: 3, plant: true },
+        { col: 186, height: 2, plant: false },
+        { col: 194, height: 3, plant: false },
+        { col: 200, height: 3, plant: false, exit: true },
+      ],
+      blocks: [
+        QB(6, 9), QB(9, 9, 'power'), BB(14, 9), QB(15, 9), BB(16, 9),
+        BB(24, 9), QB(25, 9, 'star'), QB(27, 9),
+        BB(39, 9), BB(40, 9), QB(41, 9), BB(42, 9),
+        QB(50, 9), QB(52, 9, 'power'), BB(53, 9),
+        BB(64, 9), BB(65, 9, 'multi'), QB(66, 9), BB(67, 9),
+        QB(78, 9), QB(80, 9),
+        BB(88, 9), BB(89, 9), QB(90, 9, 'power'), BB(91, 9),
+        BB(102, 9), QB(103, 9), BB(104, 9, 'star'), QB(105, 9), BB(106, 9),
+        BB(118, 9), QB(119, 9, 'power'), BB(120, 9),
+        BB(128, 9), BB(129, 9), QB(130, 9), BB(131, 9),
+        BB(142, 9), BB(143, 9, 'multi'), QB(144, 9), BB(145, 9),
+        QB(179, 9, 'power'), BB(180, 9), QB(182, 9), BB(183, 9),
+        BB(190, 9), QB(191, 9),
+      ],
+      hiddenBlocks: [HB(89, 4, '1up')],
+      stairs: [],
+      enemies: [
+        { type: 'goomba', col: 12 },
+        { type: 'spiny', col: 30 },
+        { type: 'goomba', col: 39 },
+        { type: 'spiny', col: 48 },
+        { type: 'koopa', col: 55 },
+        { type: 'goomba', col: 65 },
+        { type: 'goomba', col: 77 },
+        { type: 'spiny', col: 82 },
+        { type: 'koopa', col: 92 },
+        { type: 'goomba', col: 100 },
+        { type: 'spiny', col: 109 },
+        { type: 'goomba', col: 116.5 },
+        { type: 'koopa', col: 126 },
+        { type: 'spiny', col: 132 },
+        { type: 'goomba', col: 140 },
+        { type: 'koopa', col: 147 },
+        { type: 'goomba', col: 178 },
+        { type: 'spiny', col: 188 },
+      ],
+      firebars: [],
+    },
+    {
+      label: '2-3',
+      world: 2,
+      theme: 'dusk',
+      music: 'dusk',
+      time: 400,
+      cols: 200,
+      startCol: 2,
+      goalType: 'flag',
+      flagCol: 183,
+      castleCol: 188,
+      floors: [
+        { from: 0, to: 12, type: 'hard' },
+        { from: 158, to: 199, type: 'hard' },
+      ],
+      platforms: [
+        { from: 15, to: 18, row: 10, type: 'hard' },
+        { from: 21, to: 24, row: 8, type: 'hard' },
+        { from: 35, to: 39, row: 8, type: 'hard' },
+        { from: 42, to: 46, row: 7, type: 'hard' },
+        { from: 49, to: 52, row: 8, type: 'hard' },
+        { from: 65, to: 70, row: 8, type: 'hard' },
+        { from: 73, to: 77, row: 7, type: 'hard' },
+        { from: 80, to: 84, row: 9, type: 'hard' },
+        { from: 96, to: 101, row: 9, type: 'hard' },
+        { from: 104, to: 109, row: 10, type: 'hard' },
+        { from: 112, to: 116, row: 8, type: 'hard' },
+        { from: 127, to: 131, row: 7, type: 'hard' },
+        { from: 134, to: 139, row: 9, type: 'hard' },
+        { from: 142, to: 147, row: 10, type: 'hard' },
+        { from: 150, to: 155, row: 8, type: 'hard' },
+      ],
+      movers: [
+        { col: 26, row: 9, width: 3, range: 5, speed: 0.85, phase: 0, look: 'cloud' },
+        { col: 54, row: 8, width: 3, range: 6, speed: 0.8, phase: 0.7, look: 'cloud' },
+        { col: 86, row: 9, width: 3, range: 6, speed: 0.9, phase: 0, look: 'cloud' },
+        { col: 118, row: 8, width: 3, range: 5, speed: 0.85, phase: 1.4, look: 'cloud' },
+      ],
+      pipes: [],
+      blocks: [
+        BB(4, 9), QB(5, 9, 'power'), BB(6, 9), QB(8, 9), BB(9, 9),
+        BB(161, 9), QB(162, 9, 'power'), BB(163, 9),
+      ],
+      hiddenBlocks: [HB(167, 7, '1up')],
+      stairs: [{ col: 174, heights: [1, 2, 3, 4, 3, 2, 1] }],
+      enemies: [
+        { type: 'goomba', col: 44, row: 7 },
+        { type: 'koopa', col: 67, row: 8 },
+        { type: 'goomba', col: 98, row: 9 },
+        { type: 'spiny', col: 114, row: 8 },
+        { type: 'goomba', col: 136, row: 9 },
+      ],
+      firebars: [],
+    },
+    {
+      label: '2-4',
+      world: 2,
+      theme: 'fortress',
+      music: 'fortress',
+      time: 400,
+      cols: 196,
+      startCol: 2,
+      goalType: 'boss',
+      floors: [
+        { from: 0, to: 27, type: 'ground' },
+        { from: 30, to: 53, type: 'ground' },
+        { from: 56, to: 81, type: 'ground' },
+        { from: 84, to: 108, type: 'ground' },
+        { from: 111, to: 131, type: 'ground' },
+        { from: 134, to: 139, type: 'ground' },
+        { from: 158, to: 195, type: 'ground' },
+      ],
+      platforms: [
+        { from: 140, to: 157, row: 13, type: 'bridge' },
+      ],
+      pipes: [],
+      blocks: [
+        QB(6, 9), QB(9, 9, 'power'), BB(13, 9), QB(14, 9), BB(15, 9), QB(22, 9),
+        BB(33, 9), QB(34, 9), BB(35, 9), QB(41, 9), QB(43, 9, 'power'),
+        BB(50, 9, 'star'), QB(51, 9),
+        QB(58, 9), BB(67, 9), QB(68, 9, 'power'), BB(69, 9), QB(77, 9),
+        BB(88, 9), QB(89, 9), BB(90, 9), QB(97, 9, 'power'),
+        BB(99, 9), QB(100, 9), BB(101, 9), QB(106, 9),
+        QB(113, 9), QB(115, 9, 'power'), BB(125, 9), QB(126, 9), BB(127, 9),
+      ],
+      hiddenBlocks: [HB(89, 4, '1up')],
+      stairs: [],
+      enemies: [
+        { type: 'goomba', col: 11 },
+        { type: 'spiny', col: 24 },
+        { type: 'goomba', col: 31.5 },
+        { type: 'koopa', col: 39 },
+        { type: 'spiny', col: 45.5 },
+        { type: 'goomba', col: 50.5 },
+        { type: 'goomba', col: 57.5 },
+        { type: 'koopa', col: 66 },
+        { type: 'spiny', col: 72 },
+        { type: 'goomba', col: 79 },
+        { type: 'goomba', col: 86 },
+        { type: 'spiny', col: 91 },
+        { type: 'koopa', col: 96 },
+        { type: 'goomba', col: 102 },
+        { type: 'spiny', col: 107 },
+        { type: 'goomba', col: 112 },
+        { type: 'koopa', col: 118 },
+        { type: 'spiny', col: 124 },
+        { type: 'goomba', col: 129 },
+      ],
+      firebars: [
+        { col: 18, row: 8, length: 4, speed: 1.2, phase: 0 },
+        { col: 36, row: 7, length: 4, speed: -1.2, phase: 0.8 },
+        { col: 48, row: 8, length: 4, speed: 1.25, phase: 2.0 },
+        { col: 64, row: 7, length: 4, speed: -1.25, phase: 1.4 },
+        { col: 75, row: 8, length: 4, speed: 1.2, phase: 0.4 },
+        { col: 94, row: 7, length: 4, speed: -1.3, phase: 2.1 },
+        { col: 104, row: 8, length: 4, speed: 1.3, phase: 0.9 },
+        { col: 122, row: 7, length: 4, speed: -1.25, phase: 0.2 },
+        { col: 130, row: 8, length: 4, speed: 1.35, phase: 1.7 },
+      ],
+      boss: {
+        x: 150 * TILE,
+        patrolMin: 146 * TILE,
+        patrolMax: 154 * TILE,
+        hp: 7,
+        speed: 29,
+        fireSpeed: 152,
+        firstShot: 1.0,
+        fireMin: 1.35,
+        fireSpread: 0.7,
+      },
+      axe: { col: 161 },
+    },
   ];
+
+  const EDITION_LABEL = 'World 1–2';
+  const EDITION_TAG = 'WORLD 1–2 · 1-1 ~ 2-4';
 
   // -------------------------------------------------------------------------
   // Original chiptune loops (all written for this game)
@@ -1013,6 +1436,62 @@
         [67, 70, 74, 79, 77, 74, 70, 69],
         [69, 67, 65, 64, 62, 64, 65, 69],
         [62, 65, 69, 65, 62, 0, 57, 0],
+      ].flat(),
+      bassRoots: [38, 38, 46, 45, 38, 43, 45, 38],
+    },
+    desert: {
+      bpm: 144,
+      lead: [
+        [74, 78, 81, 86, 81, 78, 76, 78],
+        [81, 79, 78, 76, 74, 76, 78, 0],
+        [71, 74, 79, 83, 79, 74, 76, 78],
+        [81, 78, 76, 74, 76, 78, 76, 0],
+        [86, 83, 81, 79, 78, 76, 74, 76],
+        [78, 81, 86, 83, 81, 78, 76, 74],
+        [76, 78, 81, 83, 79, 78, 76, 74],
+        [74, 76, 78, 74, 71, 0, 74, 0],
+      ].flat(),
+      bassRoots: [38, 38, 43, 38, 47, 43, 45, 38],
+    },
+    ruins: {
+      bpm: 126,
+      lead: [
+        [64, 67, 71, 76, 74, 71, 72, 71],
+        [67, 66, 64, 71, 67, 66, 64, 0],
+        [64, 67, 72, 76, 74, 72, 71, 69],
+        [71, 74, 78, 81, 78, 74, 71, 0],
+        [76, 79, 78, 76, 71, 72, 74, 76],
+        [71, 74, 79, 83, 81, 79, 76, 74],
+        [74, 72, 71, 69, 67, 69, 71, 74],
+        [64, 67, 71, 67, 64, 0, 59, 0],
+      ].flat(),
+      bassRoots: [40, 40, 48, 47, 40, 43, 45, 40],
+    },
+    dusk: {
+      bpm: 152,
+      lead: [
+        [69, 73, 76, 81, 76, 73, 74, 76],
+        [81, 78, 76, 73, 76, 78, 81, 0],
+        [74, 78, 81, 86, 81, 78, 76, 78],
+        [83, 81, 79, 76, 74, 76, 78, 0],
+        [81, 79, 76, 73, 74, 76, 79, 81],
+        [83, 81, 78, 76, 74, 76, 78, 81],
+        [86, 83, 81, 78, 76, 73, 76, 78],
+        [76, 78, 81, 76, 73, 0, 69, 0],
+      ].flat(),
+      bassRoots: [45, 42, 50, 40, 45, 42, 50, 45],
+    },
+    fortress: {
+      bpm: 148,
+      lead: [
+        [62, 65, 69, 74, 73, 69, 70, 69],
+        [65, 64, 62, 69, 65, 64, 62, 0],
+        [62, 65, 70, 74, 72, 70, 69, 67],
+        [69, 73, 76, 81, 79, 76, 73, 0],
+        [74, 77, 76, 74, 69, 70, 72, 74],
+        [67, 70, 74, 79, 77, 74, 70, 69],
+        [69, 67, 65, 64, 62, 64, 67, 69],
+        [74, 72, 69, 67, 62, 0, 57, 0],
       ].flat(),
       bassRoots: [38, 38, 46, 45, 38, 43, 45, 38],
     },
@@ -1490,6 +1969,7 @@
   function initSprites() {
     SPR.goomba = spriteFromMap('goomba', GOOMBA_MAP, P_GOOMBA);
     SPR.goombaSquash = spriteFromMap('goombaSquash', GOOMBA_SQUASH_MAP, P_GOOMBA);
+    SPR.spiny = spriteFromMap('spiny', SPINY_MAP, P_SPINY);
     SPR.koopa = [
       spriteFromMap('koopaA', KOOPA_FRAME_A, P_KOOPA),
       spriteFromMap('koopaB', KOOPA_FRAME_B, P_KOOPA),
@@ -1816,6 +2296,7 @@
   let flag = null;
   let cameraX = 0;
   let hazards = [];
+  let movers = [];
   let boss = null;
   let bossFireballs = [];
   let axe = null;
@@ -1824,6 +2305,7 @@
   let currentLevelIndex = 0;
   let savedRun = null;
   let world1Cleared = false;
+  let world2Cleared = false;
 
   let state = 'title';
   let overlayMode = null;
@@ -1917,6 +2399,7 @@
     best = Number.isFinite(storedBest) && storedBest > 0 ? storedBest : 0;
     soundEnabled = storageGet('smb11_sound', 'on') !== 'off';
     world1Cleared = storageGet('smb11_world1', '0') === '1';
+    world2Cleared = storageGet('smb11_world2', '0') === '1';
     savedRun = loadSavedRun();
     audio.muted = !soundEnabled;
   }
@@ -1930,6 +2413,30 @@
 
   function formatScore(value) {
     return String(Math.max(0, Math.floor(value))).padStart(6, '0');
+  }
+
+  function levelWorld(def) {
+    return def && def.world ? def.world : Number(String((def && def.label) || '1-1').split('-')[0]) || 1;
+  }
+
+  function getWorldLevels(world) {
+    return LEVELS.filter((def) => levelWorld(def) === world);
+  }
+
+  function worldRangeText(world) {
+    const list = getWorldLevels(world);
+    if (!list.length) return `WORLD ${world}`;
+    return `${list[0].label} 到 ${list[list.length - 1].label}`;
+  }
+
+  function clearWorldFlag(world) {
+    if (world === 1) {
+      world1Cleared = true;
+      storageSet('smb11_world1', '1');
+    } else if (world === 2) {
+      world2Cleared = true;
+      storageSet('smb11_world2', '1');
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1953,16 +2460,19 @@
       const bits = [];
       if (hasSave) bits.push(`存档 <strong>${savedLabel}</strong>`);
       if (best > 0) bits.push(`最高分 <strong>${formatScore(best)}</strong>`);
-      if (world1Cleared && !hasSave) bits.push('已通关 WORLD 1');
+      const clearedWorlds = [];
+      if (world1Cleared) clearedWorlds.push('WORLD 1');
+      if (world2Cleared) clearedWorlds.push('WORLD 2');
+      if (clearedWorlds.length && !hasSave) bits.push(`已通关 ${clearedWorlds.join(' · ')}`);
       const infoLine = bits.length ? `<p class="best-line">${bits.join(' · ')}</p>` : '';
       const tipText = hasSave
         ? '按 <kbd>Enter</kbd> 继续 · 长按跳跃键跳得更高'
         : '按 <kbd>Enter</kbd> 开始 · 长按跳跃键跳得更高';
       return `
         <div class="overlay-card title-card">
-          <span class="world-tag">WORLD 1 · 1-1 ~ 1-4</span>
+          <span class="world-tag">${EDITION_TAG}</span>
           <h2 class="game-title">超级玛丽</h2>
-          <p class="subtitle">World 1 完整版 · <b>网页同人复刻</b></p>
+          <p class="subtitle">${EDITION_LABEL} 完整版 · <b>网页同人复刻</b></p>
           ${buttons}
           <p class="tip">${tipText}</p>
           ${infoLine}
@@ -2001,6 +2511,19 @@
         nextLabel: '',
       };
       const nextLabel = info.nextLabel || '';
+      if (info.isWorldFinal) {
+        const world = info.world || levelWorld(getLevelDef());
+        return `
+        <div class="overlay-card">
+          <span class="world-tag">WORLD ${world} CLEAR</span>
+          <h2 class="panel-title">World ${world} 通关！</h2>
+          <p class="muted">World ${world} 的 ${info.worldRange || worldRangeText(world)} 全部通过！下一站：WORLD ${nextLabel}。</p>
+          <p class="extra-line">${info.fromLabel} 剩余时间奖励 <strong>+${info.timeBonus}</strong></p>
+          <div class="score-final"><span>当前得分</span><strong>${formatScore(info.score)}</strong></div>
+          <button type="button" class="btn" data-action="next">进入 WORLD ${nextLabel}</button>
+          <p class="tip">按 <kbd>Enter</kbd> 继续</p>
+        </div>`;
+      }
       return `
         <div class="overlay-card">
           <span class="world-tag">COURSE CLEAR</span>
@@ -2013,13 +2536,21 @@
         </div>`;
     }
     if (mode === 'victory') {
-      const info = clearInfo || { timeBonus: 0, score: score, coins: coins, time: levelTime };
+      const info = clearInfo || {
+        timeBonus: 0,
+        score: score,
+        coins: coins,
+        time: levelTime,
+        world: 2,
+        fromLabel: '2-4',
+      };
+      const world = info.world || 2;
       return `
         <div class="overlay-card">
-          <span class="world-tag">WORLD 1 CLEAR</span>
-          <h2 class="panel-title">World 1 通关！</h2>
-          <p class="muted">1-1 到 1-4 全部通过！公主在下一座城堡里……World 2 敬请期待。</p>
-          <p class="extra-line">1-4 剩余时间奖励 <strong>+${info.timeBonus}</strong></p>
+          <span class="world-tag">WORLD ${world} CLEAR</span>
+          <h2 class="panel-title">World ${world} 通关！</h2>
+          <p class="muted">${EDITION_LABEL} 共 ${LEVELS.length} 关全部完成！World 3 敬请期待。</p>
+          <p class="extra-line">${info.fromLabel || '2-4'} 剩余时间奖励 <strong>+${info.timeBonus}</strong></p>
           <div class="score-final"><span>最终得分</span><strong>${formatScore(info.score)}</strong></div>
           ${bestLine}
           <button type="button" class="btn" data-action="start">再玩一次</button>
@@ -2124,9 +2655,10 @@
 
   function makeEnemy(type, col, row = GROUND_ROW) {
     const isKoopa = type === 'koopa';
+    const isSpiny = type === 'spiny';
     const w = isKoopa ? 12 : 14;
-    const h = isKoopa ? 22 : 14;
-    const speed = isKoopa ? KOOPA_SPEED : GOOMBA_SPEED;
+    const h = isKoopa ? 22 : isSpiny ? 15 : 14;
+    const speed = isKoopa ? KOOPA_SPEED : isSpiny ? SPINY_SPEED : GOOMBA_SPEED;
     return {
       type,
       x: col * TILE,
@@ -2190,6 +2722,7 @@
     fireballs = [];
     bossFireballs = [];
     hazards = [];
+    movers = [];
     boss = null;
     axe = null;
     bridgeCollapse = { active: false, t: 0, index: 0, cols: [] };
@@ -2295,6 +2828,29 @@
       enemies.push(makeEnemy(enemyDef.type, enemyDef.col, enemyDef.row === undefined ? GROUND_ROW : enemyDef.row))
     );
 
+    // Horizontal, rideable cloud / stone platforms. `range` is the total
+    // travel distance in tiles; `speed` is angular speed (radians / second)
+    // for a smooth sinusoidal back-and-forth path.
+    movers = (def.movers || []).map((m, index) => {
+      const width = (m.width || 3) * TILE;
+      const baseX = m.col * TILE;
+      const range = (m.range || 0) * TILE;
+      const phase = m.phase || 0;
+      return {
+        id: index,
+        baseX,
+        x: baseX + range * 0.5 * (1 - Math.cos(phase)),
+        y: m.row * TILE,
+        w: width,
+        h: 12,
+        range,
+        speed: m.speed || 0.9,
+        t: phase,
+        dx: 0,
+        look: m.look || 'cloud',
+      };
+    });
+
     // Bowser and the axe at the end of 1-4.
     if (def.boss) {
       boss = {
@@ -2307,6 +2863,10 @@
         dir: -1,
         face: -1,
         speed: def.boss.speed || 22,
+        fireSpeed: def.boss.fireSpeed || 132,
+        firstShot: def.boss.firstShot || 1.35,
+        fireMin: def.boss.fireMin || 1.9,
+        fireSpread: def.boss.fireSpread === undefined ? 1.1 : def.boss.fireSpread,
         hp: def.boss.hp || 5,
         maxHp: def.boss.hp || 5,
         state: 'walk',
@@ -2314,7 +2874,7 @@
         dead: false,
         vy: 0,
         hitFlash: 0,
-        fireTimer: 1.4,
+        fireTimer: def.boss.firstShot || 1.35,
         fallDelay: 0,
         anim: Math.random() * 0.3,
       };
@@ -2350,6 +2910,7 @@
       stompCombo: 0,
       walkPhase: 0,
       hidden: false,
+      ride: null,
       prevBottom: GROUND_Y,
     };
     cameraX = 0;
@@ -2968,8 +3529,35 @@
   // Player update
   // -------------------------------------------------------------------------
 
+  function updateMovers(dt) {
+    for (const m of movers) {
+      if (!m.range) {
+        m.dx = 0;
+        continue;
+      }
+      m.t += dt * m.speed;
+      const nextX = m.baseX + m.range * 0.5 * (1 - Math.cos(m.t));
+      m.dx = nextX - m.x;
+      m.x = nextX;
+    }
+  }
+
   function updatePlayer(dt) {
     const p = player;
+    // Carry a rider with the platform's current horizontal step. If the edge
+    // has moved out from under him, drop the reference and let gravity decide.
+    if (p.ride) {
+      if (
+        !p.grounded ||
+        Math.abs(p.y + p.h - p.ride.y) > 2 ||
+        p.x + p.w <= p.ride.x + 1 ||
+        p.x >= p.ride.x + p.ride.w - 1
+      ) {
+        p.ride = null;
+      } else {
+        p.x += p.ride.dx;
+      }
+    }
     p.prevBottom = p.y + p.h;
 
     if (input.jumpPressed) p.jumpBuffer = JUMP_BUFFER;
@@ -2979,6 +3567,7 @@
       p.grounded = false;
       p.coyote = 0;
       p.jumpBuffer = 0;
+      p.ride = null;
       audio.sfx('jump');
     }
 
@@ -3007,6 +3596,27 @@
 
     movePlayerX(dt);
     movePlayerY(dt);
+
+    // One-way landing on the moving cloud / stone platforms.
+    if (p.vy >= 0 && movers.length) {
+      let landed = null;
+      for (const m of movers) {
+        if (p.x + p.w <= m.x + 2 || p.x >= m.x + m.w - 2) continue;
+        if (p.prevBottom <= m.y + 6 && p.y + p.h >= m.y) {
+          if (!landed || m.y < landed.y) landed = m;
+        }
+      }
+      if (landed) {
+        p.y = landed.y - p.h;
+        p.vy = 0;
+        p.grounded = true;
+        p.ride = landed;
+      } else if (p.ride) {
+        p.ride = null;
+      }
+    } else if (p.ride) {
+      p.ride = null;
+    }
 
     p.coyote = p.grounded ? COYOTE_TIME : Math.max(0, p.coyote - dt);
 
@@ -3226,8 +3836,8 @@
       e.anim += dt;
       if (e.shellGrace > 0) e.shellGrace = Math.max(0, e.shellGrace - dt);
 
-      if (e.type === 'goomba' || e.type === 'koopa') {
-        const speed = e.type === 'koopa' ? KOOPA_SPEED : GOOMBA_SPEED;
+      if (e.type === 'goomba' || e.type === 'koopa' || e.type === 'spiny') {
+        const speed = e.type === 'koopa' ? KOOPA_SPEED : e.type === 'spiny' ? SPINY_SPEED : GOOMBA_SPEED;
         e.vx = e.dir * speed;
         const hitX = moveEntityX(e, dt);
         if (hitX) {
@@ -3254,7 +3864,7 @@
       if (sh.dead || !sh.active || sh.type !== 'shell' || sh.state !== 'moving') continue;
       for (const other of enemies) {
         if (other === sh || other.dead || !other.active) continue;
-        if (other.type !== 'goomba' && other.type !== 'koopa') continue;
+        if (other.type !== 'goomba' && other.type !== 'koopa' && other.type !== 'spiny') continue;
         if (other.state === 'squashed') continue;
         if (overlaps(sh, other)) defeatEnemy(other, 200, other.x + other.w / 2, other.y);
       }
@@ -3293,6 +3903,10 @@
         } else {
           hurtPlayer();
         }
+      } else if (e.type === 'spiny') {
+        // Spinies are covered in spikes: never stomp-safe. Fireballs, shells
+        // and a star still deal with them.
+        hurtPlayer();
       } else if (e.type === 'shell') {
         if (stomp) {
           if (e.state === 'moving') {
@@ -3498,7 +4112,7 @@
       y: boss.y + 9,
       w: 10,
       h: 10,
-      vx: dir * 132,
+      vx: dir * boss.fireSpeed,
       vy: 0,
       t: 0,
     });
@@ -3522,7 +4136,7 @@
     if (!boss.active) {
       if (boss.x < cameraX + VIEW_W + 40) {
         boss.active = true;
-        boss.fireTimer = 1.35;
+        boss.fireTimer = boss.firstShot;
       } else {
         return;
       }
@@ -3548,7 +4162,7 @@
       const dx = Math.abs(player.x + player.w / 2 - (boss.x + boss.w / 2));
       if (dx < 280) {
         spawnBossFireball();
-        boss.fireTimer = 1.9 + Math.random() * 1.1;
+        boss.fireTimer = boss.fireMin + Math.random() * boss.fireSpread;
       } else {
         boss.fireTimer = 0.45;
       }
@@ -3800,11 +4414,17 @@
     const bonus = Math.max(0, levelTime) * 50;
     score += bonus;
     const def = getLevelDef();
+    const world = levelWorld(def);
+    const worldLevels = getWorldLevels(world);
+    const lastWorldLabel = worldLevels.length ? worldLevels[worldLevels.length - 1].label : def.label;
+    const isWorldFinal = def.label === lastWorldLabel;
     const isFinal = currentLevelIndex >= LEVELS.length - 1;
     let nextIndex = null;
+    if (isWorldFinal) {
+      clearWorldFlag(world);
+      updateBest();
+    }
     if (isFinal) {
-      world1Cleared = true;
-      storageSet('smb11_world1', '1');
       clearSavedRun();
     } else {
       nextIndex = currentLevelIndex + 1;
@@ -3816,8 +4436,11 @@
       coins,
       time: levelTime,
       fromLabel: def.label,
+      world,
+      worldRange: worldRangeText(world),
       nextIndex,
       nextLabel: nextIndex === null ? null : LEVELS[nextIndex].label,
+      isWorldFinal,
       isFinal,
     };
     flag.phase = 'done';
@@ -3827,7 +4450,6 @@
     clearInputPressed();
     if (isFinal) {
       state = 'victory';
-      updateBest();
       showOverlay('victory');
     } else {
       state = 'levelclear';
@@ -3845,6 +4467,7 @@
       spawnFireball();
     }
 
+    updateMovers(dt);
     updatePlayer(dt);
     updateCamera();
 
@@ -3867,7 +4490,7 @@
     tickTime(dt);
     if (state !== 'playing') return;
 
-    if (def.theme === 'castle') {
+    if (isCastleTheme(def.theme)) {
       if (player.y + player.h > 238) {
         die('pit');
         return;
@@ -3913,8 +4536,7 @@
   // Rendering — background
   // -------------------------------------------------------------------------
 
-  let skyGradient = null;
-  let skyGradientSky = null;
+  const skyGradients = {};
   let hudGradient = null;
   const BACKGROUND_CACHE = {};
 
@@ -3946,23 +4568,20 @@
   }
 
   function drawSky(themeName = 'overworld') {
-    if (themeName === 'sky') {
-      if (!skyGradientSky) {
-        skyGradientSky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-        skyGradientSky.addColorStop(0, '#2875e8');
-        skyGradientSky.addColorStop(0.5, '#65b4ff');
-        skyGradientSky.addColorStop(1, '#d3f1ff');
-      }
-      ctx.fillStyle = skyGradientSky;
-    } else {
-      if (!skyGradient) {
-        skyGradient = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-        skyGradient.addColorStop(0, BASE_COLORS.skyTop);
-        skyGradient.addColorStop(0.58, BASE_COLORS.skyMid);
-        skyGradient.addColorStop(1, BASE_COLORS.skyBottom);
-      }
-      ctx.fillStyle = skyGradient;
+    if (!skyGradients[themeName]) {
+      const stops = {
+        overworld: [BASE_COLORS.skyTop, BASE_COLORS.skyMid, BASE_COLORS.skyBottom],
+        sky: ['#2875e8', '#65b4ff', '#d3f1ff'],
+        desert: ['#3f8fe5', '#9dd7f4', '#ffe6b2'],
+        dusk: ['#282667', '#a34a82', '#ffb56b'],
+      }[themeName] || [BASE_COLORS.skyTop, BASE_COLORS.skyMid, BASE_COLORS.skyBottom];
+      const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+      grad.addColorStop(0, stops[0]);
+      grad.addColorStop(0.55, stops[1]);
+      grad.addColorStop(1, stops[2]);
+      skyGradients[themeName] = grad;
     }
+    ctx.fillStyle = skyGradients[themeName];
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   }
 
@@ -4165,6 +4784,169 @@
     });
   }
 
+  function makeDuskSeaBackground() {
+    return makePatternCanvas(640, VIEW_H, (g) => {
+      const drawCloudOn = (cx, cy, s) => {
+        for (const part of CLOUD_PARTS) {
+          fillEllipseOn(g, cx + part[0] * s, cy + (part[1] + 3) * s, part[2] * s, part[3] * s, '#a9577a', 2);
+        }
+        for (const part of CLOUD_PARTS) {
+          fillEllipseOn(g, cx + part[0] * s, cy + part[1] * s, part[2] * s - 1, part[3] * s - 1, '#ffd9b8', 2);
+        }
+      };
+      const anchors = [
+        [80, 238, 2.3],
+        [270, 244, 2.8],
+        [452, 236, 2.1],
+        [592, 242, 2.5],
+      ];
+      for (const [ax, ay, s] of anchors) {
+        for (const dx of [-640, 0, 640]) drawCloudOn(ax + dx, ay, s);
+      }
+    });
+  }
+
+  function makeDesertBackdrop() {
+    return makePatternCanvas(640, VIEW_H, (g) => {
+      const wrap = (fn) => {
+        for (const dx of [-640, 0, 640]) fn(dx);
+      };
+      const pyramid = (dx, px, baseY, halfW, h, light, shade) => {
+        for (let i = 0; i < h; i++) {
+          const w = Math.max(1, Math.round((halfW * (i + 1)) / h));
+          const yy = baseY - h + i;
+          g.fillStyle = light;
+          g.fillRect(Math.round(px - w + dx), yy, w, 1);
+          g.fillStyle = shade;
+          g.fillRect(Math.round(px + dx), yy, w, 1);
+          g.fillStyle = 'rgba(255, 240, 196, 0.14)';
+          g.fillRect(Math.round(px - w + dx), yy, Math.max(1, Math.round(w * 0.12)), 1);
+        }
+      };
+      const cactus = (dx, cx, baseY, s) => {
+        const x = Math.round(cx + dx);
+        const w = Math.max(3, Math.round(4 * s));
+        const h = Math.round(22 * s);
+        g.fillStyle = '#2f6049';
+        g.fillRect(x - Math.floor(w / 2), baseY - h, w, h);
+        g.fillStyle = '#4d8b68';
+        g.fillRect(x - Math.floor(w / 2), baseY - h, Math.max(1, w - 2), h);
+        g.fillRect(x - Math.round(w * 2), baseY - h + Math.round(h * 0.45), Math.round(w * 1.4), Math.max(2, Math.round(w * 0.7)));
+        g.fillRect(x - Math.round(w * 2), baseY - h + Math.round(h * 0.25), Math.max(2, Math.round(w * 0.7)), Math.round(h * 0.3));
+        g.fillRect(x + Math.round(w * 0.6), baseY - h + Math.round(h * 0.55), Math.round(w * 1.4), Math.max(2, Math.round(w * 0.7)));
+        g.fillRect(x + Math.round(w * 1.2), baseY - h + Math.round(h * 0.35), Math.max(2, Math.round(w * 0.7)), Math.round(h * 0.35));
+        g.fillStyle = '#d8b05e';
+        g.fillRect(x - Math.floor(w / 2), baseY - 2, w, 2);
+      };
+
+      wrap((dx) => pyramid(dx, 160, 196, 72, 82, '#f1d08c', '#c39454'));
+      wrap((dx) => pyramid(dx, 468, 196, 56, 60, '#e8c580', '#b98c50'));
+      wrap((dx) => pyramid(dx, 316, 196, 34, 38, '#e6c27c', '#ba9156'));
+
+      for (let x = 0; x < 640; x++) {
+        const y = 168 + Math.round(6 * Math.sin((x * Math.PI) / 160) + 2 * Math.sin((x * Math.PI) / 80 + 1));
+        g.fillStyle = '#e8c27a';
+        g.fillRect(x, y, 1, VIEW_H - y);
+      }
+      wrap((dx) => cactus(dx, 392, 184, 1));
+      wrap((dx) => cactus(dx, 58, 188, 0.8));
+
+      for (let x = 0; x < 640; x++) {
+        const y = 187 + Math.round(6 * Math.sin((x * Math.PI) / 320 + 2) + 2 * Math.sin((x * Math.PI) / 160));
+        g.fillStyle = '#d8ad62';
+        g.fillRect(x, y, 1, VIEW_H - y);
+        g.fillStyle = '#e8c47c';
+        g.fillRect(x, y, 1, 2);
+      }
+      for (let x = 0; x < 640; x++) {
+        const y = 200 + Math.round(4 * Math.sin((x * Math.PI) / 160 + 1));
+        g.fillStyle = '#c49348';
+        g.fillRect(x, y, 1, VIEW_H - y);
+      }
+    });
+  }
+
+  function makeRuinsBackground() {
+    return makePatternCanvas(512, VIEW_H, (g) => {
+      const grad = g.createLinearGradient(0, 0, 0, VIEW_H);
+      grad.addColorStop(0, '#180d08');
+      grad.addColorStop(0.55, '#2b1810');
+      grad.addColorStop(1, '#3e2415');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 512, VIEW_H);
+
+      for (let row = 0, y = 0; y < VIEW_H; y += 20, row++) {
+        const offset = row % 2 ? 32 : 0;
+        for (let x = -offset; x < 512; x += 64) {
+          g.fillStyle = row % 2 ? '#3c2716' : '#432c19';
+          g.fillRect(x + 1, y + 1, 62, 18);
+          g.fillStyle = '#6d4a2b';
+          g.fillRect(x + 1, y + 1, 62, 1);
+          g.fillRect(x + 1, y + 1, 1, 18);
+          g.fillStyle = '#170b06';
+          g.fillRect(x, y, 1, 20);
+          g.fillRect(x, y + 19, 64, 1);
+        }
+      }
+
+      for (const cx of [128, 384]) {
+        g.fillStyle = 'rgba(8, 4, 2, 0.52)';
+        g.fillRect(cx - 14, 0, 28, VIEW_H);
+        g.fillStyle = '#3a2516';
+        g.fillRect(cx - 11, 0, 22, VIEW_H);
+        g.fillStyle = '#8f693c';
+        g.fillRect(cx - 11, 0, 2, VIEW_H);
+        g.fillRect(cx + 9, 0, 2, VIEW_H);
+        g.fillStyle = '#6b4b29';
+        for (let y = 34; y < VIEW_H; y += 76) {
+          g.fillRect(cx - 16, y, 32, 6);
+          g.fillRect(cx - 13, y + 6, 26, 2);
+        }
+        g.fillStyle = '#e2ac52';
+        for (const gy of [78, 154]) {
+          g.fillRect(cx - 2, gy, 4, 4);
+          g.fillRect(cx - 5, gy + 4, 10, 2);
+          g.fillRect(cx - 2, gy + 6, 4, 4);
+        }
+        g.fillStyle = 'rgba(255, 188, 92, 0.08)';
+        g.fillRect(cx - 20, 70, 40, 36);
+      }
+
+      g.fillStyle = 'rgba(10, 5, 2, 0.4)';
+      g.fillRect(0, 0, 512, 40);
+    });
+  }
+
+  function makeFortressBackground() {
+    const cv = makeCastleBackground();
+    const g = cv.getContext('2d');
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = 'rgba(33, 30, 96, 0.56)';
+    g.fillRect(0, 0, 512, VIEW_H);
+    g.globalCompositeOperation = 'source-over';
+    for (const cx of [64, 192, 320, 448]) {
+      g.fillStyle = 'rgba(90, 170, 255, 0.1)';
+      g.fillRect(cx - 20, 88, 40, 32);
+      g.fillStyle = '#282848';
+      g.fillRect(cx - 2, 102, 4, 19);
+      g.fillStyle = '#4bb4ff';
+      g.fillRect(cx - 5, 94, 10, 9);
+      g.fillStyle = '#d7f5ff';
+      g.fillRect(cx - 2, 96, 4, 6);
+    }
+    return cv;
+  }
+
+  function drawSunDisc(cx, cy, r, core, halo) {
+    fillEllipseRows(cx, cy, r * 1.8, r * 1.8, halo, 2);
+    fillEllipseRows(cx, cy, r, r, core, 2);
+    fillEllipseRows(cx - r * 0.2, cy - r * 0.25, r * 0.58, r * 0.55, '#fff7d8', 2);
+  }
+
+  function isCastleTheme(themeName) {
+    return themeName === 'castle' || themeName === 'fortress';
+  }
+
   function drawParallaxLayer(canvas, shift, y = 0) {
     const w = canvas.width;
     let x = -(((shift % w) + w) % w);
@@ -4179,9 +4961,35 @@
       drawParallaxLayer(BACKGROUND_CACHE.underground, cam * 0.32);
       return;
     }
-    if (themeName === 'castle') {
+    if (themeName === 'ruins') {
+      if (!BACKGROUND_CACHE.ruins) BACKGROUND_CACHE.ruins = makeRuinsBackground();
+      drawParallaxLayer(BACKGROUND_CACHE.ruins, cam * 0.32);
+      return;
+    }
+    if (isCastleTheme(themeName)) {
+      if (themeName === 'fortress') {
+        if (!BACKGROUND_CACHE.fortress) BACKGROUND_CACHE.fortress = makeFortressBackground();
+        drawParallaxLayer(BACKGROUND_CACHE.fortress, cam * 0.24);
+        return;
+      }
       if (!BACKGROUND_CACHE.castle) BACKGROUND_CACHE.castle = makeCastleBackground();
       drawParallaxLayer(BACKGROUND_CACHE.castle, cam * 0.24);
+      return;
+    }
+    if (themeName === 'desert') {
+      drawSky('desert');
+      drawSunDisc(258, 62, 18, '#fff0b8', 'rgba(255, 240, 184, 0.2)');
+      drawClouds(cam);
+      if (!BACKGROUND_CACHE.desert) BACKGROUND_CACHE.desert = makeDesertBackdrop();
+      drawParallaxLayer(BACKGROUND_CACHE.desert, cam * 0.42);
+      return;
+    }
+    if (themeName === 'dusk') {
+      drawSky('dusk');
+      drawSunDisc(232, 153, 30, '#ffd27a', 'rgba(255, 164, 110, 0.28)');
+      drawClouds(cam);
+      if (!BACKGROUND_CACHE.duskSea) BACKGROUND_CACHE.duskSea = makeDuskSeaBackground();
+      drawParallaxLayer(BACKGROUND_CACHE.duskSea, cam * 0.55);
       return;
     }
     drawSky(themeName);
@@ -4633,6 +5441,39 @@
     }
   }
 
+  function drawMovers(cam) {
+    for (const m of movers) {
+      const sx = m.x - cam;
+      if (sx + m.w < -28 || sx > VIEW_W + 28) continue;
+      const x = Math.round(sx);
+      const y = Math.round(m.y);
+      if (m.look === 'stone') {
+        ctx.fillStyle = '#2a190f';
+        ctx.fillRect(x, y, m.w, 12);
+        ctx.fillStyle = '#8b5a31';
+        ctx.fillRect(x + 2, y + 1, m.w - 4, 8);
+        ctx.fillStyle = '#d2a05a';
+        ctx.fillRect(x + 2, y + 1, m.w - 4, 2);
+        ctx.fillStyle = '#6d4323';
+        for (let i = 9; i < m.w - 8; i += 14) ctx.fillRect(x + i, y + 4, 2, 5);
+        ctx.fillStyle = '#e8c27f';
+        ctx.fillRect(x + 4, y + 3, 5, 1);
+        ctx.fillStyle = '#2a190f';
+        ctx.fillRect(x + 5, y + 10, 5, 2);
+        ctx.fillRect(x + m.w - 10, y + 10, 5, 2);
+      } else {
+        const cx = sx + m.w / 2;
+        const cy = m.y + 5;
+        fillEllipseRows(cx, cy + 1, m.w / 2 + 2, 6, C.cloudShade, 2);
+        fillEllipseRows(cx, cy, m.w / 2, 5, C.cloud, 2);
+        fillEllipseRows(cx - m.w * 0.16, cy - 1, m.w * 0.15, 2, '#fffaf0', 2);
+        ctx.fillStyle = C.cloudShade;
+        ctx.fillRect(Math.round(cx - m.w / 2 + 3), y + 11, 4, 2);
+        ctx.fillRect(Math.round(cx + m.w / 2 - 7), y + 11, 4, 2);
+      }
+    }
+  }
+
   function drawEnemies(cam) {
     for (const e of enemies) {
       if (!e.active || e.dead) continue;
@@ -4645,6 +5486,8 @@
       } else if (e.type === 'goomba') {
         const flip = Math.floor(e.anim * 7) % 2 === 0;
         drawSprite(ctx, SPR.goomba, cx, bottom, flip);
+      } else if (e.type === 'spiny') {
+        drawSprite(ctx, SPR.spiny, cx, bottom, e.dir < 0);
       } else if (e.type === 'koopa') {
         const frame = Math.floor(e.anim * 8) % 2;
         drawSprite(ctx, SPR.koopa[frame], cx, bottom, e.dir < 0);
@@ -4963,11 +5806,12 @@
 
     drawThemeBackground(def.theme, cam);
     if (def.goalType === 'flag') drawSetPieces(cam);
-    if (def.theme === 'castle') drawLava(cam, now);
+    if (isCastleTheme(def.theme)) drawLava(cam, now);
     drawPlants(cam);
     drawPipes(cam);
     drawItems(cam, true);
     drawTiles(cam, now);
+    drawMovers(cam);
     drawItems(cam, false);
     drawHazards(cam, now);
     drawAxe(cam);
@@ -5178,6 +6022,7 @@
       overlay: overlayMode,
       level: currentLevelIndex,
       levelLabel: getLevelDef().label,
+      world: levelWorld(getLevelDef()),
       theme: getLevelDef().theme,
       goalType: getLevelDef().goalType,
       score,
@@ -5187,6 +6032,8 @@
       timeAcc: Number(timeAcc.toFixed(3)),
       best,
       world1Cleared,
+      world2Cleared,
+      clearedWorlds: [world1Cleared ? 1 : null, world2Cleared ? 2 : null].filter(Boolean),
       savedRun: savedRun ? { ...savedRun } : null,
       soundEnabled,
       cameraX: Number(cameraX.toFixed(2)),
@@ -5204,6 +6051,7 @@
             starTimer: Number(player.starTimer.toFixed(2)),
             hidden: player.hidden,
             facing: player.facing,
+            ride: player.ride ? player.ride.id : null,
           }
         : null,
       flag: flag
@@ -5238,6 +6086,14 @@
       fireballs: fireballs.length,
       bossFireballs: bossFireballs.length,
       hazards: hazards.length,
+      movers: movers.map((m) => ({
+        id: m.id,
+        x: Number(m.x.toFixed(2)),
+        y: m.y,
+        w: m.w,
+        dx: Number(m.dx.toFixed(3)),
+        look: m.look,
+      })),
       hazardList: hazards.map((h) => ({
         x: Math.round(h.x),
         y: Math.round(h.y),
@@ -5356,6 +6212,7 @@
     const sources = {
       GOOMBA_MAP,
       GOOMBA_SQUASH_MAP,
+      SPINY_MAP,
       KOOPA_FRAME_A,
       KOOPA_FRAME_B,
       KOOPA_SHELL_MAP,
@@ -5428,6 +6285,7 @@
       },
       snapshot: debugSnapshot,
       mapAt: debugMapAt,
+      levels: () => JSON.parse(JSON.stringify(LEVELS)),
       validate: debugValidateMaps,
     };
   }
