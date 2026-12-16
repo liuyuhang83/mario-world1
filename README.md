@@ -3,11 +3,14 @@
 一个用原生 HTML / CSS / JavaScript 写的同人复刻小游戏，已经完成 **World 1 的全部四关：1-1、1-2、1-3、1-4**。  
 无需安装、无需服务器、无需联网，双击 `index.html` 就能玩。
 
+**在线试玩：** <https://liuyuhang83.github.io/mario-world1/>  
+**源码仓库：** <https://github.com/liuyuhang83/mario-world1>
+
 ![标题画面](preview.png)
 
 ## 立即开始
 
-1. 双击打开 `index.html`（推荐 Chrome、Edge 或 Firefox 桌面版）。
+1. 直接打开[在线试玩页](https://liuyuhang83.github.io/mario-world1/)，或双击本地 `index.html`（推荐 Chrome、Edge 或 Firefox 桌面版）。
 2. 点击「开始游戏」，或按 `Enter`。
 3. 第一次点击后，浏览器才会允许网页播放声音；音乐和音效都由 Web Audio 实时合成。
 
@@ -111,6 +114,13 @@
 | `game.js` | World 1 的关卡数据、物理、敌人/Boss、机关、道具、音频、渲染、输入和主循环 |
 | `preview.png` | 标题画面截图 |
 | `preview-gameplay.png` / `preview-1-2.png` / `preview-1-3.png` / `preview-1-4.png` | 四关的游戏画面截图 |
+| `mario-world1-plugin.zip` | 配套的 DeepSeek Harness 插件包（解压后在「插件」页添加/启用） |
+
+## Harness 插件
+
+仓库根目录的 [`mario-world1-plugin.zip`](mario-world1-plugin.zip) 是配套的 DeepSeek Harness 插件包：安装并启用后，左侧面板栏会出现「超级玛丽」问号砖入口，点击即可在 Harness 面板里直接玩同一套 World 1 游戏。插件同样支持自动存档、键盘与触屏。
+
+安装方法：解压后，在 DeepSeek Harness 的「插件」页添加这个本地插件目录并启用；详细说明见压缩包内的 `README.md`。
 
 ## 已知限制
 
